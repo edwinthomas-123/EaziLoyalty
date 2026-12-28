@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ShopProfile {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  tagline     String
+  wifiSsid    String
+  wifiPass    String
+  rewardGoal  Int      @default(8)
+  rewardTitle String   @default("Free Signature Item")
+  instagram   String?
+  createdAt   DateTime @default(now())
+}
+
+model LoyaltyMember {
+  id           String        @id @default(cuid())
+  name         String
+  phone        String        @unique
+  email        String?
+  stamps       Int           @default(0)
+  totalVisits  Int           @default(0)
+  totalSpent   Float         @default(0)
+  tier         String        @default("SILVER")
+  rewardsEarned Int          @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  transactions StampLedger[]
+
+  @@index([phone])
+  @@index([tier])
+}
+
+model StampLedger {
+  id          String        @id @default(cuid())
+  memberId    String
+  member      LoyaltyMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  delta       Int
+  amount      Float         @default(0)
+  note        String
+  receiptCode String        @unique
+  createdAt   DateTime      @default(now())
+
+  @@index([memberId, createdAt])
+}
+
+model ShopFeedback {
+  id        String   @id @default(cuid())
+  rating    Int
+  comment   String
+  routedTo  String   @default("PRIVATE_INBOX")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
