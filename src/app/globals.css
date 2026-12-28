@@ -24,11 +24,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Receipt锯齿 / serrated edge effect inspired by Tetes Coffee video */
 .receipt-serrated-bottom {
   background-image: radial-gradient(circle at 8px 8px, transparent 6px, #ffffff 6.5px);
   background-size: 16px 10px;
   background-position: bottom left;
+}
+
+@keyframes slideDown {
+  0% { transform: translateY(-65%); opacity: 0.3; }
+  100% { transform: translateY(0%); opacity: 1; }
 }
 
 @keyframes stampPop {
