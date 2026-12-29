@@ -485,17 +485,20 @@ export default function EaziLoyaltyPage() {
                       </span>
                       <span>→</span>
                     </button>
-                    <a
-                      href="http://localhost:3013"
-                      target="_blank"
-                      rel="noreferrer"
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const url = process.env.NEXT_PUBLIC_EAZIORDER_URL;
+                        if (url) window.open(url, "_blank", "noopener,noreferrer");
+                        else showToast("Menu URL not linked yet — configure NEXT_PUBLIC_EAZIORDER_URL or use your shop catalog.");
+                      }}
                       className="flex w-full items-center justify-between rounded-2xl bg-white px-4 py-3.5 text-sm font-bold text-[#0B5374]"
                     >
                       <span className="flex items-center gap-2.5">
                         <UtensilsCrossed className="h-4 w-4 text-[#5CB2C7]" /> View Menu &amp; Builders
                       </span>
-                      <span>↗</span>
-                    </a>
+                      <span>→</span>
+                    </button>
                     <button
                       onClick={() => setShowWifiForm(true)}
                       className="flex w-full items-center justify-between rounded-2xl bg-white px-4 py-3.5 text-sm font-bold text-[#0B5374]"
