@@ -309,7 +309,7 @@ export default function EaziLoyaltyPage() {
         </div>
       )}
 
-      <main className="mx-auto max-w-5xl px-4 pt-5">
+      <main className="mx-auto max-w-5xl px-4 pb-12 pt-16 sm:pt-14">
         <OfflineBanner onRetry={loadData} />
 
         {loading ? (
@@ -339,16 +339,19 @@ export default function EaziLoyaltyPage() {
 
                 {/* Exact Tetes Coffee Checkout Card */}
                 <div className="overflow-hidden rounded-[2rem] bg-white p-5 shadow-xl">
-                  <div className="relative flex h-44 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B5374] via-[#5CB2C7] to-[#0B5374] p-5 text-white">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-[#99DBE5]">{shop?.name}</span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1 text-xs font-bold backdrop-blur-md">
+                  <div className="relative flex h-48 flex-col justify-between overflow-hidden rounded-3xl p-4 text-white">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/images/tetes-coffee.jpg" alt="Iced Palm Latte, Flat White and Sea Salt Cookie" className="absolute inset-0 h-full w-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B5374]/85 via-[#0B5374]/20 to-black/15" />
+                    <div className="relative z-10 flex items-center justify-between">
+                      <span className="rounded-full bg-[#0B5374]/70 px-3 py-1 text-xs font-bold backdrop-blur">{shop?.name}</span>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-3 py-1 text-xs font-extrabold text-[#0B5374] shadow">
                         <Clock className="h-3.5 w-3.5 text-[#EAB308]" /> Ready in 8 min
                       </span>
                     </div>
-                    <div>
-                      <p className="text-xs font-medium uppercase tracking-widest text-[#99DBE5]">Today&apos;s Barista Order</p>
-                      <h2 className="mt-1 text-2xl font-black">Iced Palm Latte &amp; Cookie</h2>
+                    <div className="relative z-10">
+                      <p className="text-[11px] font-bold uppercase tracking-widest text-[#99DBE5]">Today&apos;s Barista Order</p>
+                      <h2 className="mt-0.5 text-xl font-black drop-shadow">Iced Palm Latte &amp; Cookie</h2>
                     </div>
                   </div>
 
